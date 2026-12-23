@@ -13,6 +13,11 @@
  *   - `delete_site_option( 'your_network_option_key' );` (multisite)
  *   - Custom post type entries via `wp_delete_post()` (use sparingly — many
  *     authors leave content alone on uninstall)
+ *   - The `_<post_type>` terms GatherPress keeps for a post type that declares
+ *     `gatherpress-shadow-source`, if you delete its posts. Register the
+ *     taxonomy first, then use `wp_delete_term()`: your post type isn't
+ *     registered here, so GatherPress doesn't remove them for you. See
+ *     https://github.com/GatherPress/gatherpress/blob/develop/docs/developer/post-type-supports/README.md#cleaning-up-on-uninstall
  *   - Custom tables via `$wpdb->query( "DROP TABLE …" )`
  *   - Scheduled cron events via `wp_clear_scheduled_hook()`
  *   - User meta via `delete_metadata( 'user', 0, 'your_meta_key', '', true )`
